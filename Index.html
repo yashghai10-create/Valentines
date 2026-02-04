@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #fff, #ffe6f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 44px 34px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(255, 120, 160, 0.3);
+  max-width: 420px;
+  z-index: 10;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.4em;
+  color: #ff5c8a;
+}
+
+h2 {
+  color: #ff5c8a;
+  font-size: 1.7em;
+  margin: 22px 0;
+}
+
+p {
+  font-size: 1.2em;
+  color: #444;
+}
+
+button {
+  padding: 15px 36px;
+  border-radius: 45px;
+  border: none;
+  font-size: 1.1em;
+  margin: 12px;
+  cursor: pointer;
+  font-family: 'Pacifico', cursive;
+  transition: all 0.25s ease;
+}
+
+/* YES button */
+#yesBtn {
+  background: linear-gradient(135deg, #ff5c8a, #ff8fab);
+  color: white;
+  box-shadow: 0 0 20px rgba(255,92,138,0.6);
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* NO button */
+#noBtn {
+  background: white;
+  color: #ff5c8a;
+  border: 2px solid #ff5c8a;
+  position: relative;
+}
+
+/* Shake animation */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sounds -->
+<audio id="kissSound" src="https://assets.mixkit.co/sfx/preview/mixkit-kiss-quick-lick-2076.mp3"></audio>
+<audio id="screamSound" src="https://assets.mixkit.co/sfx/preview/mixkit-cartoon-voice-oh-no-553.mp3"></audio>
+
+<div class="card">
+  <h1>Hey 💕</h1>
+  <p>I have something VERY important to ask…</p>
+  <h2>Will you be my Valentine? 💌</h2>
+
+  <div id="buttons">
+    <button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+    <button id="noBtn" onclick="noClicked()">NO</button>
+  </div>
+</div>
+
+<script>
+/* Floating hearts */
+const hearts = ["💗","💖","💘","💕"];
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 14 + Math.random()*22 + "px";
+  heart.style.animationDuration = 4 + Math.random()*4 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 230);
+
+/* Buttons logic */
+let yesScale = 1;
+const noTexts = ["WAIT 😭", "NOOO 😱", "STOP 💔", "TRY AGAIN 😏"];
+
+function noClicked() {
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const scream = document.getElementById("screamSound");
+
+  scream.currentTime = 0;
+  scream.play();
+
+  yesScale += 0.3;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  noBtn.style.animation = "shake 0.4s";
+  setTimeout(() => noBtn.style.animation = "", 400);
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * (window.innerWidth - noBtn.offsetWidth) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - noBtn.offsetHeight) + "px";
+  noBtn.innerText = noTexts[Math.floor(Math.random()*noTexts.length)];
+}
+
+function yesClicked() {
+  document.getElementById("kissSound").play();
+
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-family:'Pacifico', cursive;
+      background: linear-gradient(to bottom, #fff, #ffe6f0);
+      color:#ff5c8a;
+      padding:30px;
+    ">
+      <div>
+        <h1>I KNEW IT 💖</h1>
+        <p style="font-family:'Dancing Script', cursive; font-size:1.6em;">
+          You are now <br><br>
+          <strong>officially Yash’s Valentine</strong> 💕<br><br>
+          Forever & always ♾️
+        </p>
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
